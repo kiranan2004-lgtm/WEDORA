@@ -16,8 +16,8 @@
     border: 1px solid rgba(238, 227, 223, 0.95);
     border-radius: 1.25rem;
     background:
-        radial-gradient(circle at 90% 10%, rgba(246, 232, 229, 0.9), transparent 16rem),
-        linear-gradient(135deg, #fff 20%, #fff8f5 100%);
+        radial-gradient(circle at 90% 10%, rgba(230, 57, 70, 0.14), transparent 16rem),
+        linear-gradient(135deg, #FFFFFF 20%, #FFF5F5 100%);
     box-shadow: 0 18px 50px rgba(76, 48, 43, 0.08);
 }
 
@@ -345,7 +345,7 @@
     justify-content: space-between;
     gap: 1.5rem;
     padding: 1.35rem 1.5rem;
-    background: linear-gradient(120deg, #fff 35%, #fff8f5 100%);
+    background: linear-gradient(120deg, var(--white) 35%, var(--soft-blush) 100%);
 }
 
 .visibility-copy {

@@ -1,6 +1,6 @@
 {% extends 'main.html' %}
 {% load static %}
-{% block title %}Sent interests | PromiseLane{% endblock %}
+{% block title %}Sent interests | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'connections/interests.css' %}">
 {% endblock %}
@@ -9,9 +9,9 @@
 <section class="interests-page">
     <header class="interests-heading">
         <div>
-            <span class="interests-eyebrow">Your connections</span>
+            <span class="interests-eyebrow">WEDORA &middot; Your connections</span>
             <h1>Sent interests</h1>
-            <p>Keep track of the people you've reached out to.</p>
+            <p>Keep track of the members you've reached out to and their responses.</p>
         </div>
         <span class="interests-count">{{ interests|length }} sent</span>
     </header>
@@ -37,9 +37,14 @@
     </div>
     {% else %}
     <section class="interests-empty">
-        <span class="interests-empty-icon" aria-hidden="true">♡</span>
+        <span class="interests-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+        </span>
         <h2>No sent interests yet</h2>
-        <p>When someone catches your eye, send them an interest and you'll find it here.</p>
+        <p>When someone catches your eye, send them an interest and track it here.</p>
         <a class="interests-link" href="{% url 'browse_profiles' %}">Explore profiles</a>
     </section>
     {% endif %}

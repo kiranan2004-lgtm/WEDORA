@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Blocked users | PromiseLane{% endblock %}
+{% block title %}Blocked users | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'connections/blocked_users.css' %}">
 {% endblock %}
@@ -10,9 +10,9 @@
 <section class="blocked-page">
     <header class="blocked-heading">
         <div>
-            <span class="blocked-eyebrow">Privacy &amp; safety</span>
+            <span class="blocked-eyebrow">WEDORA &middot; Privacy &amp; safety</span>
             <h1>Blocked users</h1>
-            <p>Manage the people you have chosen to block.</p>
+            <p>Manage the members you have chosen to block.</p>
         </div>
         <span class="blocked-count">{{ blocked_list|length }} blocked</span>
     </header>
@@ -35,9 +35,15 @@
             <div class="blocked-identity">
                 <span class="blocked-label">Blocked member</span>
                 <h2>{{ item.blocked.get_full_name|default:item.blocked.username }}</h2>
-                <p>@{{ item.blocked.username }} <span aria-hidden="true">·</span> Blocked {{ item.created_at|date:"M j, Y" }}</p>
+                <p>@{{ item.blocked.username }} <span aria-hidden="true">&middot;</span> Blocked {{ item.created_at|date:"M j, Y" }}</p>
             </div>
-            <form class="blocked-form" action="{% url 'unblock_user' item.id %}" method="POST">
+            <form
+                class="blocked-form"
+                action="{% url 'unblock_user' item.id %}"
+                method="POST"
+                data-confirm-title="Unblock member?"
+                data-confirm-message="Unblocking allows this member to view your active profile and send interests again."
+                data-confirm-label="Unblock">
                 {% csrf_token %}
                 <button class="unblock-button" type="submit">Unblock</button>
             </form>
@@ -46,7 +52,11 @@
     </div>
     {% else %}
     <section class="blocked-empty">
-        <span class="blocked-empty-icon" aria-hidden="true">♡</span>
+        <span class="blocked-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+        </span>
         <h2>Your blocked list is clear</h2>
         <p>Members you block will appear here. You can unblock them whenever you choose.</p>
         <a class="blocked-browse-link" href="{% url 'browse_profiles' %}">Browse profiles</a>

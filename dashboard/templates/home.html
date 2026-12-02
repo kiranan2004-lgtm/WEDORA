@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Dashboard | PromiseLane{% endblock %}
+{% block title %}Dashboard | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 {% endblock %}
@@ -10,9 +10,17 @@
 <section class="dashboard-page">
     <header class="dashboard-hero">
         <div class="dashboard-welcome">
-            <span class="dashboard-eyebrow">Member dashboard</span>
+            <span class="dashboard-eyebrow">WEDORA &middot; Member Dashboard</span>
             <h1>Welcome, {{ user.first_name|default:user.username }}</h1>
-            <p>Your journey toward a meaningful, lasting relationship starts here.</p>
+            <p>Where Two Hearts Find Their Forever. Manage your profile, explore curated matches, and respond to interests.</p>
+            <div class="dashboard-completion" data-completion-meter
+                 data-fields="{% if user.first_name %}1{% else %}0{% endif %},{% if user.email %}1{% else %}0{% endif %},{% if user.phone %}1{% else %}0{% endif %},{% if user.gender %}1{% else %}0{% endif %},{% if user.dob %}1{% else %}0{% endif %},{% if user.proimage.Proimage %}1{% else %}0{% endif %},{% if profile.religion %}1{% else %}0{% endif %},{% if profile.education %}1{% else %}0{% endif %},{% if profile.occupation %}1{% else %}0{% endif %},{% if profile.city %}1{% else %}0{% endif %},{% if profile.height %}1{% else %}0{% endif %},{% if profile.about %}1{% else %}0{% endif %}">
+                <div class="completion-head">
+                    <span>Profile strength</span>
+                    <strong data-completion-label>{% if profile %}75%{% else %}40%{% endif %}</strong>
+                </div>
+                <progress max="100" value="{% if profile %}75{% else %}40{% endif %}" aria-label="Profile completion percentage" data-completion-bar></progress>
+            </div>
         </div>
         <div class="dashboard-avatar" aria-hidden="true">
             {% if user.proimage.Proimage %}
@@ -38,7 +46,7 @@
             </div>
 
             {% if profile %}
-            <p class="profile-summary">A clear, complete profile helps the right people find you.</p>
+            <p class="profile-summary">A clear, complete profile helps compatible WEDORA members connect with confidence.</p>
             <dl class="dashboard-details">
                 <div>
                     <dt>Religion</dt>
@@ -54,61 +62,127 @@
                 </div>
                 <div>
                     <dt>Location</dt>
-                    <dd>{{ profile.city|default:"Not provided" }}, {{ profile.state|default:"" }}</dd>
+                    <dd>{{ profile.city|default:"Not provided" }}{% if profile.state %}, {{ profile.state }}{% endif %}</dd>
                 </div>
             </dl>
-            <a class="dashboard-button" href="{% url 'update_user_profile' %}">
-                Update profile <span aria-hidden="true">→</span>
-            </a>
+            <div class="dashboard-actions-row">
+                <a class="dashboard-button" href="{% url 'update_user_profile' %}">
+                    Update profile <span aria-hidden="true">&#8594;</span>
+                </a>
+                <a class="profile-button profile-button-light" href="{% url 'partner_preferences' %}">
+                    Partner preferences
+                </a>
+            </div>
             {% else %}
             <div class="incomplete-profile">
-                <span class="incomplete-icon" aria-hidden="true">♡</span>
+                <span class="incomplete-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </span>
                 <div>
                     <h3>Take the next step</h3>
-                    <p>Please complete your matrimonial profile so we can show you compatible matches.</p>
+                    <p>Please complete your matrimonial profile so WEDORA can recommend compatible matches.</p>
                 </div>
             </div>
             <a class="dashboard-button" href="{% url 'create_profile' %}">
-                Create profile <span aria-hidden="true">→</span>
+                Create profile <span aria-hidden="true">&#8594;</span>
             </a>
             {% endif %}
         </section>
 
         <aside class="dashboard-panel discovery-panel">
-            <span class="discovery-icon" aria-hidden="true">♡</span>
+            <span class="discovery-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </span>
             <span class="panel-eyebrow">Your next chapter</span>
             <h2>Find your perfect life partner</h2>
-            <p>Explore profiles and discover someone who shares your values and vision for the future.</p>
-            <a class="dashboard-button discovery-button" href="{% url 'browse_profiles' %}">
-                Browse profiles <span aria-hidden="true">→</span>
-            </a>
+            <p>Explore active WEDORA profiles or jump straight to matches tailored to your saved preferences.</p>
+            <div class="dashboard-actions-row" style="width:100%;">
+                <a class="dashboard-button discovery-button" href="{% url 'browse_profiles' %}">
+                    Browse profiles <span aria-hidden="true">&#8594;</span>
+                </a>
+                <a class="profile-button profile-button-light" style="width:100%;" href="{% url 'matches' %}">
+                    Recommended matches
+                </a>
+            </div>
         </aside>
     </div>
+
     <section class="dashboard-stats" aria-label="Your activity">
         <a class="stat-card stat-card-featured" href="{% url 'browse_profiles' %}">
-            <span class="stat-icon" aria-hidden="true">♡</span>
+            <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </span>
             <span class="stat-label">Available profiles</span>
             <strong class="stat-value">{{ total_profiles }}</strong>
-            <span class="stat-link">Explore profiles <span aria-hidden="true">→</span></span>
+            <span class="stat-link">Explore profiles <span aria-hidden="true">&#8594;</span></span>
         </a>
         <a class="stat-card" href="{% url 'received_interests' %}">
-            <span class="stat-icon" aria-hidden="true">↓</span>
+            <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                </svg>
+            </span>
             <span class="stat-label">Interests received</span>
             <strong class="stat-value">{{ received_interests }}</strong>
-            <span class="stat-link">View received <span aria-hidden="true">→</span></span>
+            <span class="stat-link">View received <span aria-hidden="true">&#8594;</span></span>
         </a>
         <a class="stat-card" href="{% url 'sent_interests' %}">
-            <span class="stat-icon" aria-hidden="true">↑</span>
+            <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </span>
             <span class="stat-label">Interests sent</span>
             <strong class="stat-value">{{ sent_interests }}</strong>
-            <span class="stat-link">View sent <span aria-hidden="true">→</span></span>
+            <span class="stat-link">View sent <span aria-hidden="true">&#8594;</span></span>
         </a>
         <div class="stat-card">
-            <span class="stat-icon" aria-hidden="true">✓</span>
+            <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </span>
             <span class="stat-label">Accepted interests</span>
             <strong class="stat-value">{{ accepted_interests }}</strong>
             <span class="stat-note">Mutual connections</span>
         </div>
     </section>
+
+    <section class="dashboard-panel recent-profiles-panel" data-recent-profiles hidden>
+        <div class="panel-heading">
+            <div>
+                <span class="panel-eyebrow">Quick return</span>
+                <h2>Recently viewed profiles</h2>
+            </div>
+            <a class="about-text-link" href="{% url 'browse_profiles' %}">Browse all <span aria-hidden="true">&#8594;</span></a>
+        </div>
+        <div class="recent-pill-grid" data-recent-list></div>
+    </section>
 </section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var meter = document.querySelector('[data-completion-meter]');
+    if (!meter) return;
+    var vals = (meter.dataset.fields || '').split(',').filter(Boolean);
+    if (!vals.length) return;
+    var filled = vals.filter(function (v) { return v === '1'; }).length;
+    var pct = Math.round((filled / vals.length) * 100);
+    var label = meter.querySelector('[data-completion-label]');
+    var bar = meter.querySelector('[data-completion-bar]');
+    if (label) label.textContent = pct + '%';
+    if (bar) bar.value = pct;
+});
+</script>
 {% endblock %}

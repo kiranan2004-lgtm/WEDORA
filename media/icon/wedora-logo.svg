@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wedora-badge" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B0000"/>
+      <stop offset="0.55" stop-color="#B22222"/>
+      <stop offset="1" stop-color="#E63946"/>
+    </linearGradient>
+    <linearGradient id="wedora-gold" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5DF98"/>
+      <stop offset="0.5" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#B88E23"/>
+    </linearGradient>
+    <linearGradient id="wedora-pearl" x1="20" y1="18" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFF0F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#wedora-badge)"/>
+  <rect x="4" y="4" width="56" height="56" rx="16" stroke="url(#wedora-gold)" stroke-opacity="0.55" stroke-width="1.25"/>
+  <circle cx="25.5" cy="29.5" r="10.5" stroke="url(#wedora-gold)" stroke-width="2.4"/>
+  <circle cx="38.5" cy="29.5" r="10.5" stroke="url(#wedora-pearl)" stroke-width="2.4"/>
+  <path d="M32 45.2L26.2 39.6C24.5 38 24.5 35.4 26.2 33.8C27.8 32.3 30.3 32.4 31.8 34.1L32 34.3L32.2 34.1C33.7 32.4 36.2 32.3 37.8 33.8C39.5 35.4 39.5 38 37.8 39.6L32 45.2Z" fill="url(#wedora-gold)"/>
+  <path d="M48.5 11.5V16.5M46 14H51" stroke="#F5DF98" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

@@ -47,8 +47,8 @@
     align-items: flex-start;
     padding: clamp(1.75rem, 4vw, 3rem);
     background:
-        radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.85), transparent 16rem),
-        linear-gradient(150deg, #f8ece8, #efedf7);
+        radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.88), transparent 16rem),
+        linear-gradient(150deg, #FFF5F5, #FCE8EA);
 }
 
 .report-icon {
@@ -106,7 +106,7 @@
     place-items: center;
     border: 2px solid #fff;
     border-radius: 50%;
-    background: linear-gradient(145deg, #f5dedb, #e8e4f2);
+    background: linear-gradient(145deg, #FCEAEA, #F7D4D7);
     box-shadow: 0 4px 12px rgba(76, 48, 43, 0.08);
     color: var(--wine);
     font-family: var(--font-serif, Georgia, serif);

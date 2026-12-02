@@ -43,7 +43,7 @@
 .auth-intro > .eyebrow::before {
     width: 1.6rem;
     height: 1px;
-    background: #c99a75;
+    background: var(--champagne-gold);
     content: "";
 }
 
@@ -92,7 +92,7 @@
     flex: 0 0 38px;
     place-items: center;
     border-radius: 50%;
-    background: linear-gradient(145deg, #f8e9e5, #f1d8d1);
+    background: linear-gradient(145deg, #FCEAEA, #F7D4D7);
     color: var(--wine);
     font-size: 1.25rem;
 }
@@ -207,13 +207,13 @@
     gap: 0.6rem;
     min-height: 52px;
     margin-top: 0.7rem;
-    background: linear-gradient(110deg, var(--wine), #9b5365);
-    box-shadow: 0 12px 24px rgba(113, 48, 68, 0.2);
+    background: linear-gradient(120deg, var(--burgundy), var(--deep-red));
+    box-shadow: 0 12px 24px rgba(139, 0, 0, 0.22);
 }
 
 .auth-form button:hover {
-    background: linear-gradient(110deg, var(--wine-dark), #874355);
-    box-shadow: 0 15px 28px rgba(113, 48, 68, 0.26);
+    background: linear-gradient(120deg, #6E0000, var(--romantic-red));
+    box-shadow: 0 15px 28px rgba(139, 0, 0, 0.28);
 }
 
 .auth-form button span {

@@ -25,7 +25,7 @@
 .eyebrow::after {
     width: 1.3rem;
     height: 1px;
-    background: #c99a75;
+    background: var(--champagne-gold);
     content: "";
 }
 
@@ -116,8 +116,8 @@
     width: 100%;
     min-height: 52px;
     margin-top: 0.55rem;
-    background: linear-gradient(110deg, var(--wine), #9b5365);
-    box-shadow: 0 12px 24px rgba(113, 48, 68, 0.2);
+    background: linear-gradient(120deg, var(--burgundy), var(--deep-red));
+    box-shadow: 0 12px 24px rgba(139, 0, 0, 0.22);
 }
 
 .account-form button:hover {

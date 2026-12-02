@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}About | PromiseLane{% endblock %}
+{% block title %}WEDORA | Where Two Hearts Find Their Forever.{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'css/about.css' %}">
 {% endblock %}
@@ -10,23 +10,23 @@
 <section class="about-page">
     <header class="about-hero">
         <div class="about-hero-copy" data-about-reveal="left">
-            <span class="about-eyebrow">A more thoughtful way to meet</span>
-            <h1>Start with what matters.<br><em>Make room for connection.</em></h1>
+            <span class="about-eyebrow">Premium Indian Matrimony &middot; WEDORA</span>
+            <h1>Your Forever Story <em>Starts Here.</em></h1>
             <p>
-                PromiseLane helps you introduce yourself, discover other members, and express interest
-                at your own pace. Meaningful connections begin with getting to know one another.
+                WEDORA brings together tradition, compatibility, and thoughtful privacy so families and
+                individuals can discover lifelong partners with confidence and grace.
             </p>
             <div class="about-hero-actions">
                 {% if request.user.is_authenticated %}
                 <a class="about-button about-button-primary" href="{% url 'browse_profiles' %}">
-                    Explore profiles <span aria-hidden="true">→</span>
+                    Find Your Match <span aria-hidden="true">&#8594;</span>
                 </a>
-                <a class="about-button about-button-secondary" href="{% url 'profile' %}">View your profile</a>
+                <a class="about-button about-button-secondary" href="{% url 'matches' %}">View Recommended Matches</a>
                 {% else %}
                 <a class="about-button about-button-primary" href="{% url 'register' %}">
-                    Create your profile <span aria-hidden="true">→</span>
+                    Register Free <span aria-hidden="true">&#8594;</span>
                 </a>
-                <a class="about-button about-button-secondary" href="{% url 'login' %}">Sign in</a>
+                <a class="about-button about-button-secondary" href="{% url 'login' %}">Find Your Match</a>
                 {% endif %}
             </div>
         </div>
@@ -34,78 +34,199 @@
             <span class="about-orbit about-orbit-one"></span>
             <span class="about-orbit about-orbit-two"></span>
             <div class="about-visual-card">
-                <span class="visual-kicker">YOUR NEXT CHAPTER</span>
-                <span class="visual-heart">♡</span>
-                <strong>Connection begins<br>with being yourself.</strong>
-                <span class="visual-caption">Thoughtful profiles. Genuine interest.</span>
+                <span class="visual-kicker">WEDORA &middot; EST. FOREVER</span>
+                <span class="visual-heart">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </span>
+                <strong>Where Two Hearts<br>Find Their Forever.</strong>
+                <span class="visual-caption">Verified profiles &middot; Mutual respect</span>
             </div>
-            <span class="about-floating-note">Start with a hello</span>
+            <span class="about-floating-note">Trusted Matchmaking</span>
         </div>
     </header>
 
+    <section class="landing-search-panel" aria-labelledby="landing-search-title" data-about-reveal>
+        <div class="about-section-heading">
+            <span class="about-eyebrow">Quick partner search</span>
+            <h2 id="landing-search-title">Begin your search by preference</h2>
+        </div>
+        <search>
+            <form class="landing-search-form" action="{% if request.user.is_authenticated %}{% url 'browse_profiles' %}{% else %}{% url 'register' %}{% endif %}" method="GET">
+                <div class="search-field">
+                    <label for="landing-gender">Looking for</label>
+                    <select id="landing-gender" name="gender">
+                        <option value="">All genders</option>
+                        <option value="Female">Bride (Female)</option>
+                        <option value="Male">Groom (Male)</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label for="landing-religion">Religion</label>
+                    <select id="landing-religion" name="religion">
+                        <option value="">All religions</option>
+                        <option value="Hindu">Hindu</option>
+                        <option value="Muslim">Muslim</option>
+                        <option value="Christian">Christian</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label for="landing-status">Marital status</label>
+                    <select id="landing-status" name="marital_status">
+                        <option value="">Any status</option>
+                        <option value="Single">Single</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Widowed">Widowed</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label for="landing-city">City</label>
+                    <input id="landing-city" type="text" name="city" placeholder="e.g. Mumbai, Bengaluru">
+                </div>
+                <button type="submit">{% if request.user.is_authenticated %}Search Matches{% else %}Join &amp; Search{% endif %}</button>
+            </form>
+        </search>
+    </section>
+
     <section class="about-section" id="how-it-works">
         <header class="about-section-heading" data-about-reveal>
-            <span class="about-eyebrow">Simple by design</span>
+            <span class="about-eyebrow">How WEDORA works</span>
             <h2>A thoughtful path to connection</h2>
-            <p>Take each step when it feels right for you.</p>
+            <p>Take each step with clarity, dignity, and full control over your journey.</p>
         </header>
         <div class="about-steps">
             <article class="about-step" data-about-reveal>
                 <span class="step-number">01</span>
                 <h3>Build your profile</h3>
                 <p>
-                    Share an introduction and details such as your religion, marital status,
-                    education, occupation, and location.
+                    Share an authentic introduction alongside your education, career, heritage,
+                    and partner preferences.
                 </p>
             </article>
             <article class="about-step" data-about-reveal>
                 <span class="step-number">02</span>
-                <h3>Discover members</h3>
+                <h3>Discover compatible members</h3>
                 <p>
-                    Browse active profiles and narrow your search by name, gender, religion, city,
-                    or marital status.
+                    Filter active profiles by name, gender, religion, city, or marital status,
+                    and shortlist the people who resonate with you.
                 </p>
             </article>
             <article class="about-step" data-about-reveal>
                 <span class="step-number">03</span>
-                <h3>Express interest</h3>
+                <h3>Express interest gracefully</h3>
                 <p>
-                    Send an interest to someone you would like to know. Review incoming interests
-                    and accept or decline them.
+                    Send an interest with one click and respond to incoming invitations in a
+                    respectful, distraction-free space.
                 </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="stories-heading">
+        <header class="about-section-heading" data-about-reveal>
+            <span class="about-eyebrow">Celebrated unions</span>
+            <h2 id="stories-heading">Stories &amp; member reflections</h2>
+            <p>Real warmth from couples and families who value clarity, respect, and compatibility.</p>
+        </header>
+        <div class="landing-cards-grid">
+            <article class="testimonial-card" data-about-reveal>
+                <span class="about-eyebrow">Jaipur &amp; Pune</span>
+                <p class="testimonial-quote">&ldquo;Our families connected effortlessly because every profile detail was clear and thoughtful.&rdquo;</p>
+                <strong>Aarav &amp; Meera</strong>
+                <p>Married after matching on shared values &amp; career goals</p>
+            </article>
+            <article class="testimonial-card" data-about-reveal>
+                <span class="about-eyebrow">Bengaluru</span>
+                <p class="testimonial-quote">&ldquo;WEDORA felt calm, refined, and respectful &mdash; never noisy or overwhelming.&rdquo;</p>
+                <strong>Rohan &amp; Ananya</strong>
+                <p>Connected via Partner Preferences</p>
+            </article>
+            <article class="testimonial-card" data-about-reveal>
+                <span class="about-eyebrow">Kochi &amp; Chennai</span>
+                <p class="testimonial-quote">&ldquo;Privacy controls and clean profile curation gave us total peace of mind.&rdquo;</p>
+                <strong>Karthik &amp; Divya</strong>
+                <p>Matched within three weeks</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="plans-heading">
+        <header class="about-section-heading" data-about-reveal>
+            <span class="about-eyebrow">Membership experience</span>
+            <h2 id="plans-heading">Tailored plans for every journey</h2>
+            <p>Start free today and explore thoughtful matchmaking built around genuine intent.</p>
+        </header>
+        <div class="landing-cards-grid">
+            <article class="plan-card" data-about-reveal>
+                <span class="about-eyebrow">Essential</span>
+                <h3>Silver Harmony</h3>
+                <p class="plan-price">Free</p>
+                <ul class="plan-list">
+                    <li>Complete matchmaking profile</li>
+                    <li>Browse &amp; filter active members</li>
+                    <li>Send and receive interests</li>
+                </ul>
+                <a class="about-button about-button-secondary" href="{% if request.user.is_authenticated %}{% url 'home' %}{% else %}{% url 'register' %}{% endif %}">Get Started</a>
+            </article>
+            <article class="plan-card plan-featured" data-about-reveal>
+                <span class="about-eyebrow">Most Popular</span>
+                <h3>Royal Burgundy</h3>
+                <p class="plan-price">Concierge</p>
+                <ul class="plan-list">
+                    <li>Priority preference-matched discovery</li>
+                    <li>Shortlist &amp; recently viewed tracking</li>
+                    <li>Dedicated safety &amp; visibility controls</li>
+                </ul>
+                <a class="about-button about-button-primary" href="{% if request.user.is_authenticated %}{% url 'matches' %}{% else %}{% url 'register' %}{% endif %}">Explore Matches</a>
+            </article>
+            <article class="plan-card" data-about-reveal>
+                <span class="about-eyebrow">Assisted</span>
+                <h3>Champagne Elite</h3>
+                <p class="plan-price">Bespoke</p>
+                <ul class="plan-list">
+                    <li>Curated preference recommendations</li>
+                    <li>Family-ready profile presentation</li>
+                    <li>Full privacy &amp; blocklist controls</li>
+                </ul>
+                <a class="about-button about-button-secondary" href="{% if request.user.is_authenticated %}{% url 'partner_preferences' %}{% else %}{% url 'register' %}{% endif %}">Set Preferences</a>
             </article>
         </div>
     </section>
 
     <section class="about-control-panel" data-about-reveal>
-        <div class="control-mark" aria-hidden="true">✦</div>
+        <div class="control-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+        </div>
         <div class="control-copy">
-            <span class="about-eyebrow">Your choices matter</span>
+            <span class="about-eyebrow">Trust, safety &amp; privacy</span>
             <h2>Stay in control of your experience</h2>
             <p>
-                You can hide or reactivate your matchmaking profile whenever you choose.
-                You can also block members and manage your blocked list from your profile.
-                Share only the information you are comfortable including.
+                Hide or reactivate your matchmaking profile anytime, block unwanted accounts,
+                and report suspicious behavior with complete confidentiality.
             </p>
         </div>
         {% if request.user.is_authenticated %}
-        <a class="about-text-link" href="{% url 'profile' %}">Manage your profile <span aria-hidden="true">→</span></a>
+        <a class="about-text-link" href="{% url 'profile' %}">Manage your profile <span aria-hidden="true">&#8594;</span></a>
         {% else %}
-        <a class="about-text-link" href="{% url 'register' %}">Get started <span aria-hidden="true">→</span></a>
+        <a class="about-text-link" href="{% url 'register' %}">Get started <span aria-hidden="true">&#8594;</span></a>
         {% endif %}
     </section>
 
     <footer class="about-cta" data-about-reveal>
-        <span class="about-eyebrow">Your story starts here</span>
+        <span class="about-eyebrow">Where Two Hearts Find Their Forever.</span>
         <h2>Ready to meet with intention?</h2>
-        <p>Create a profile, explore members, and take the next step at your own pace.</p>
+        <p>Create your WEDORA profile, explore compatible members, and take the next step at your own pace.</p>
         {% if request.user.is_authenticated %}
         <a class="about-button about-button-primary" href="{% url 'browse_profiles' %}">
-            Browse profiles <span aria-hidden="true">→</span>
+            Browse profiles <span aria-hidden="true">&#8594;</span>
         </a>
         {% else %}
         <a class="about-button about-button-primary" href="{% url 'register' %}">
-            Join PromiseLane <span aria-hidden="true">→</span>
+            Join WEDORA Free <span aria-hidden="true">&#8594;</span>
         </a>
         {% endif %}
     </footer>

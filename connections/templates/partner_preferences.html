@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Partner Preferences | PromiseLane{% endblock %}
+{% block title %}Partner Preferences | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'connections/partner_preferences.css' %}">
 {% endblock %}
@@ -9,23 +9,33 @@
 {% block content %}
 <section class="preferences-page">
     <header class="preferences-heading">
-        <span class="preferences-eyebrow">A little more intentional</span>
+        <span class="preferences-eyebrow">WEDORA &middot; Intentional Matchmaking</span>
         <h1>Find your kind of connection</h1>
-        <p>Share what matters to you and we’ll tailor your recommendations.</p>
+        <p>Share what matters most to you and WEDORA will curate compatible recommendations.</p>
     </header>
 
     <div class="preferences-layout">
         <aside class="preferences-intro">
-            <span class="preferences-mark" aria-hidden="true">&#9825;</span>
+            <span class="preferences-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+            </span>
             <span class="preferences-eyebrow">Your journey, your way</span>
             <h2>Make room for the right match</h2>
             <p>
-                Choose the details that feel important. Your preferences help us
-                show you profiles that are a better fit.
+                Choose the age range, community, marital status, and city preferences that fit your
+                vision for a lifelong partnership.
             </p>
             <div class="preferences-tip">
-                <span aria-hidden="true">&#10022;</span>
-                You can update these choices whenever you like.
+                <span aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </span>
+                You can refine these choices whenever you like.
             </div>
         </aside>
 
@@ -33,7 +43,7 @@
             <div class="preferences-card-heading">
                 <span class="preferences-eyebrow">Your preferences</span>
                 <h2>What are you looking for?</h2>
-                <p>These details shape the matches you see.</p>
+                <p>These details shape your WEDORA recommended matches.</p>
             </div>
 
             <form class="preferences-form" action="" method="POST">

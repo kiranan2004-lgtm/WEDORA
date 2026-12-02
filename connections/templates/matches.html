@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Your matches | PromiseLane{% endblock %}
+{% block title %}Your matches | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'css/browse_profiles.css' %}">
 {% endblock %}
@@ -10,30 +10,40 @@
 <section class="browse-page matches-page">
     <header class="browse-heading">
         <div>
-            <span class="browse-eyebrow">Selected around your preferences</span>
+            <span class="browse-eyebrow">WEDORA &middot; Selected around your preferences</span>
             <h1>Recommended matches</h1>
         </div>
-        <p class="browse-count">{{ profiles|length }} match{{ profiles|length|pluralize }}</p>
+        <div class="browse-heading-tools">
+            <a class="shortlist-filter-btn" href="{% url 'partner_preferences' %}">Edit Preferences</a>
+            <p class="browse-count">{% if profiles|length == 1 %}1 match{% else %}{{ profiles|length }} matches{% endif %}</p>
+        </div>
     </header>
 
     {% if profiles %}
     <div class="profile-grid">
         {% for profile in profiles %}
-        <article class="match-card">
+        <article class="match-card" data-profile-card data-profile-id="{{ profile.id }}">
             <div class="match-card-top">
                 <div class="match-avatar">
                     {% if profile.user.proimage %}
                     <img
                         src="{{ profile.user.proimage.Proimage.url }}"
                         alt="{{ profile.user.get_full_name|default:profile.user.username }}"
+                        loading="lazy"
                     >
                     {% else %}
-                    <span aria-hidden="true">{{ profile.user.first_name|first|default:"?" }}</span>
+                    <span aria-hidden="true">{{ profile.user.first_name|first|default:profile.user.username|first|upper }}</span>
                     {% endif %}
                 </div>
                 <div class="match-name">
                     <h2>{{ profile.user.get_full_name|default:profile.user.username }}</h2>
                     <p>{{ profile.city }}{% if profile.state %}, {{ profile.state }}{% endif %}</p>
+                    <div class="match-badges-row">
+                        <span class="wedora-badge-verified">Preference Match</span>
+                        {% if profile.user.age %}
+                        <span class="status-badge">{{ profile.user.age }} yrs</span>
+                        {% endif %}
+                    </div>
                 </div>
                 {% if profile.marital_status %}
                 <span class="status-badge">{{ profile.marital_status }}</span>
@@ -46,6 +56,10 @@
                     <dd>{{ profile.religion|default:"Not provided" }}</dd>
                 </div>
                 <div>
+                    <dt>Height</dt>
+                    <dd>{{ profile.height|default:"Not provided" }}</dd>
+                </div>
+                <div>
                     <dt>Education</dt>
                     <dd>{{ profile.education|default:"Not provided" }}</dd>
                 </div>
@@ -55,17 +69,42 @@
                 </div>
             </dl>
 
-            <a class="match-card-action" href="{% url 'profile_detail' profile.id %}">
-                View full profile <span aria-hidden="true">&#8594;</span>
-            </a>
+            {% if profile.about %}
+            <p class="match-about">{{ profile.about|truncatewords:20 }}</p>
+            {% endif %}
+
+            <div class="match-card-footer">
+                <a class="match-card-action" href="{% url 'profile_detail' profile.id %}">
+                    View Profile <span aria-hidden="true">&#8594;</span>
+                </a>
+                <form class="match-card-interest-form" action="{% url 'send_interest' profile.id %}" method="POST">
+                    {% csrf_token %}
+                    <button class="match-interest-btn" type="submit">Send Interest</button>
+                </form>
+                <button
+                    class="shortlist-btn"
+                    type="button"
+                    data-shortlist-btn
+                    data-profile-id="{{ profile.id }}"
+                    data-profile-name="{{ profile.user.get_full_name|default:profile.user.username }}"
+                    data-profile-city="{{ profile.city }}"
+                    data-profile-url="{% url 'profile_detail' profile.id %}"
+                    aria-pressed="false">
+                    <span data-shortlist-label>Shortlist</span>
+                </button>
+            </div>
         </article>
         {% endfor %}
     </div>
     {% else %}
     <section class="empty-results">
-        <span aria-hidden="true">&#9825;</span>
+        <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </span>
         <h2>No matches just yet</h2>
-        <p>Try adjusting your preferences to discover more people.</p>
+        <p>Try widening your partner preferences to discover more compatible WEDORA members.</p>
         <a class="clear-empty" href="{% url 'partner_preferences' %}">Update preferences</a>
     </section>
     {% endif %}

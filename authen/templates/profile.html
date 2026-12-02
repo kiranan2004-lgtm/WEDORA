@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Your profile | PromiseLane{% endblock %}
+{% block title %}Your profile | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'authen/profile.css' %}">
 {% endblock %}
@@ -16,13 +16,17 @@
             {% endif %}
         </div>
         <div class="profile-intro">
-            <span class="profile-eyebrow">Your profile</span>
+            <span class="profile-eyebrow">WEDORA Member Profile</span>
             <h1>{{ request.user.get_full_name|default:request.user.username }}</h1>
-            <p>@{{ request.user.username }}</p>
+            <p>@{{ request.user.username }}
+                {% if matrimonial_profile and matrimonial_profile.is_active %}
+                &nbsp;<span class="wedora-badge-verified">Active Member</span>
+                {% endif %}
+            </p>
         </div>
         <div class="profile-hero-actions">
             <a class="profile-button" href="{% url 'update_profile' %}">
-                <span aria-hidden="true">✎</span> Edit account
+                Edit account
             </a>
             {% if matrimonial_profile %}
             <a class="profile-button profile-button-light" href="{% url 'update_user_profile' %}">
@@ -61,7 +65,7 @@
                     </div>
                 </dl>
                 <a class="text-action" href="{% url 'update_password' %}">
-                    Change password <span aria-hidden="true">→</span>
+                    Change password <span aria-hidden="true">&#8594;</span>
                 </a>
             </section>
         </aside>
@@ -93,14 +97,19 @@
             </section>
             {% else %}
             <section class="profile-panel empty-profile">
-                <span class="empty-icon" aria-hidden="true">♡</span>
+                <span class="empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </span>
                 <h2>Complete your matchmaking profile</h2>
-                <p>Add your preferences and background so others can get to know you better.</p>
+                <p>Add your preferences and background so others can get to know you better on WEDORA.</p>
                 <a class="profile-button" href="{% url 'create_profile' %}">Create profile</a>
             </section>
             {% endif %}
         </div>
     </div>
+
     {% if messages %}
     <div class="profile-notices" aria-live="polite">
         {% for message in messages %}
@@ -110,13 +119,14 @@
         {% endfor %}
     </div>
     {% endif %}
+
     {% if matrimonial_profile %}
     <section class="profile-panel visibility-panel">
         <div class="visibility-copy">
             <span class="section-badge">Profile visibility</span>
             {% if matrimonial_profile.is_active %}
             <h2>Your profile is active</h2>
-            <p>Your matchmaking profile can be discovered by other members.</p>
+            <p>Your matchmaking profile can be discovered by other WEDORA members.</p>
             {% else %}
             <h2>Your profile is hidden</h2>
             <p>Your matchmaking profile is hidden from other members until you reactivate it.</p>
@@ -132,14 +142,15 @@
         </form>
     </section>
     {% endif %}
+
     <section class="profile-panel privacy-panel">
         <div class="visibility-copy">
             <span class="section-badge">Privacy &amp; safety</span>
             <h2>Manage blocked users</h2>
-            <p>Review your blocked list or unblock someone.</p>
+            <p>Review your blocked list or unblock someone anytime.</p>
         </div>
         <a class="profile-button privacy-link" href="{% url 'blocked_users' %}">
-            Manage blocked users <span aria-hidden="true">→</span>
+            Manage blocked users <span aria-hidden="true">&#8594;</span>
         </a>
     </section>
 </section>

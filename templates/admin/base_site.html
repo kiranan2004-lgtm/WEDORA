@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | WEDORA Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/wedora_admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name" class="wedora-admin-brand">
+    <a href="{% url 'admin:index' %}">
+        <img src="{% static 'images/wedora-logo.svg' %}" alt="" width="34" height="34">
+        <span>
+            <strong>{{ site_header|default:"WEDORA Administration" }}</strong>
+            <small>Where Two Hearts Find Their Forever.</small>
+        </span>
+    </a>
+</div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

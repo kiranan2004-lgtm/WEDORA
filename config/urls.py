@@ -18,6 +18,10 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
 
+admin.site.site_header = "WEDORA Administration"
+admin.site.site_title = "WEDORA Admin Portal"
+admin.site.index_title = "WEDORA Matrimony Management"
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('about/', TemplateView.as_view(template_name='about.html'), name='about'),

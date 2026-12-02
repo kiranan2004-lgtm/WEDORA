@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Browse profiles | PromiseLane{% endblock %}
+{% block title %}Browse profiles | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'css/browse_profiles.css' %}">
 {% endblock %}
@@ -10,76 +10,96 @@
 <section class="browse-page">
     <header class="browse-heading">
         <div>
-            <span class="browse-eyebrow">Discover a meaningful connection</span>
+            <span class="browse-eyebrow">WEDORA &middot; Discover members</span>
             <h1>Browse profiles</h1>
         </div>
-        <p class="browse-count">{{ profiles|length }} profile{{ profiles|length|pluralize }} found</p>
+        <div class="browse-heading-tools">
+            <button class="shortlist-filter-btn" type="button" data-shortlist-filter aria-pressed="false">
+                <span>Shortlisted (<span data-shortlist-count>0</span>)</span>
+            </button>
+            <p class="browse-count">{{ profiles|length }} profile{{ profiles|length|pluralize }} found</p>
+        </div>
     </header>
 
-    <form class="profile-filters" action="" method="GET">
-        <div class="filter-intro">
-            <span class="filter-intro-icon" aria-hidden="true">⌕</span>
-            <div>
-                <h2>Find someone who feels right</h2>
-                <p>Refine your search by name, location, or background.</p>
+    <search>
+        <form class="profile-filters" action="" method="GET" aria-label="Filter member profiles">
+            <div class="filter-intro">
+                <span class="filter-intro-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </span>
+                <div>
+                    <h2>Find someone who feels right</h2>
+                    <p>Refine your search by name, gender, religion, city, or marital status.</p>
+                </div>
             </div>
-        </div>
-        <div class="filter-field filter-search">
-            <label for="search">Name</label>
-            <input id="search" type="text" name="search" value="{{ request.GET.search }}" placeholder="Search by name">
-        </div>
-        <div class="filter-field">
-            <label for="gender">Gender</label>
-            <select name="gender" id="gender">
-                <option value="">All genders</option>
-                <option value="Male" {% if request.GET.gender == 'Male' %}selected{% endif %}>Male</option>
-                <option value="Female" {% if request.GET.gender == 'Female' %}selected{% endif %}>Female</option>
-            </select>
-        </div>
-        <div class="filter-field">
-            <label for="religion">Religion</label>
-            <select name="religion" id="religion">
-                <option value="">All religions</option>
-                <option value="Hindu" {% if request.GET.religion == 'Hindu' %}selected{% endif %}>Hindu</option>
-                <option value="Muslim" {% if request.GET.religion == 'Muslim' %}selected{% endif %}>Muslim</option>
-                <option value="Christian" {% if request.GET.religion == 'Christian' %}selected{% endif %}>Christian</option>
-                <option value="Other" {% if request.GET.religion == 'Other' %}selected{% endif %}>Other</option>
-            </select>
-        </div>
-        <div class="filter-field">
-            <label for="city">City</label>
-            <input id="city" type="text" name="city" value="{{ request.GET.city }}" placeholder="Enter city">
-        </div>
-        <div class="filter-field">
-            <label for="marital_status">Marital status</label>
-            <select name="marital_status" id="marital_status">
-                <option value="">All statuses</option>
-                <option value="Single" {% if request.GET.marital_status == 'Single' %}selected{% endif %}>Single</option>
-                <option value="Divorced" {% if request.GET.marital_status == 'Divorced' %}selected{% endif %}>Divorced</option>
-                <option value="Widowed" {% if request.GET.marital_status == 'Widowed' %}selected{% endif %}>Widowed</option>
-            </select>
-        </div>
-        <div class="filter-actions">
-            <button type="submit">Search</button>
-            <a class="clear-filter" href="{% url 'browse_profiles' %}">Clear filters</a>
-        </div>
-    </form>
+            <div class="filter-field filter-search">
+                <label for="search">Name</label>
+                <input id="search" type="search" name="search" value="{{ request.GET.search }}" placeholder="Search by name">
+            </div>
+            <div class="filter-field">
+                <label for="gender">Gender</label>
+                <select name="gender" id="gender">
+                    <option value="">All genders</option>
+                    <option value="Male" {% if request.GET.gender == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if request.GET.gender == 'Female' %}selected{% endif %}>Female</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="religion">Religion</label>
+                <select name="religion" id="religion">
+                    <option value="">All religions</option>
+                    <option value="Hindu" {% if request.GET.religion == 'Hindu' %}selected{% endif %}>Hindu</option>
+                    <option value="Muslim" {% if request.GET.religion == 'Muslim' %}selected{% endif %}>Muslim</option>
+                    <option value="Christian" {% if request.GET.religion == 'Christian' %}selected{% endif %}>Christian</option>
+                    <option value="Other" {% if request.GET.religion == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="city">City</label>
+                <input id="city" type="text" name="city" value="{{ request.GET.city }}" placeholder="Enter city">
+            </div>
+            <div class="filter-field">
+                <label for="marital_status">Marital status</label>
+                <select name="marital_status" id="marital_status">
+                    <option value="">All statuses</option>
+                    <option value="Single" {% if request.GET.marital_status == 'Single' %}selected{% endif %}>Single</option>
+                    <option value="Divorced" {% if request.GET.marital_status == 'Divorced' %}selected{% endif %}>Divorced</option>
+                    <option value="Widowed" {% if request.GET.marital_status == 'Widowed' %}selected{% endif %}>Widowed</option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button type="submit">Search</button>
+                <a class="clear-filter" href="{% url 'browse_profiles' %}">Clear filters</a>
+            </div>
+        </form>
+    </search>
 
     {% if profiles %}
     <div class="profile-grid">
         {% for profile in profiles %}
-        <article class="match-card">
+        <article class="match-card" data-profile-card data-profile-id="{{ profile.id }}">
             <div class="match-card-top">
                 <div class="match-avatar">
                     {% if profile.user.proimage %}
-                        <img src="{{ profile.user.proimage.Proimage.url }}" alt="{{ profile.user.get_full_name|default:profile.user.username }}">
+                        <img src="{{ profile.user.proimage.Proimage.url }}" alt="{{ profile.user.get_full_name|default:profile.user.username }}" loading="lazy">
                     {% else %}
-                        <span>{{ profile.user.first_name|first|default:"?" }}</span>
+                        <span aria-hidden="true">{{ profile.user.first_name|first|default:profile.user.username|first|upper }}</span>
                     {% endif %}
                 </div>
                 <div class="match-name">
                     <h2>{{ profile.user.get_full_name|default:profile.user.username }}</h2>
-                    <p>{{ profile.city }}, {{ profile.state }}</p>
+                    <p>{{ profile.city }}{% if profile.state %}, {{ profile.state }}{% endif %}</p>
+                    <div class="match-badges-row">
+                        {% if profile.is_active %}
+                        <span class="wedora-badge-verified">Active Member</span>
+                        {% endif %}
+                        {% if profile.user.age %}
+                        <span class="status-badge">{{ profile.user.age }} yrs</span>
+                        {% endif %}
+                    </div>
                 </div>
                 {% if profile.marital_status %}
                 <span class="status-badge">{{ profile.marital_status }}</span>
@@ -92,6 +112,10 @@
                     <dd>{{ profile.religion|default:"Not provided" }}</dd>
                 </div>
                 <div>
+                    <dt>Height</dt>
+                    <dd>{{ profile.height|default:"Not provided" }}</dd>
+                </div>
+                <div>
                     <dt>Education</dt>
                     <dd>{{ profile.education|default:"Not provided" }}</dd>
                 </div>
@@ -100,20 +124,53 @@
                     <dd>{{ profile.occupation|default:"Not provided" }}</dd>
                 </div>
             </dl>
+
             {% if profile.about %}
-            <p class="match-about">{{ profile.about|truncatewords:20 }}</p>
+            <p class="match-about">{{ profile.about|truncatewords:22 }}</p>
             {% endif %}
-            <a class="match-card-action" href="{% url 'profile_detail' profile.id %}">
-                View full profile <span aria-hidden="true">→</span>
-            </a>
+
+            <div class="match-card-footer">
+                <a class="match-card-action" href="{% url 'profile_detail' profile.id %}">
+                    View Profile <span aria-hidden="true">&#8594;</span>
+                </a>
+                <form class="match-card-interest-form" action="{% url 'send_interest' profile.id %}" method="POST">
+                    {% csrf_token %}
+                    <button class="match-interest-btn" type="submit">Send Interest</button>
+                </form>
+                <button
+                    class="shortlist-btn"
+                    type="button"
+                    data-shortlist-btn
+                    data-profile-id="{{ profile.id }}"
+                    data-profile-name="{{ profile.user.get_full_name|default:profile.user.username }}"
+                    data-profile-city="{{ profile.city }}"
+                    data-profile-url="{% url 'profile_detail' profile.id %}"
+                    aria-pressed="false">
+                    <span data-shortlist-label>Shortlist</span>
+                </button>
+            </div>
         </article>
         {% endfor %}
     </div>
+    <section class="empty-results" data-shortlist-empty hidden>
+        <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+        </span>
+        <h2>No shortlisted profiles in this view</h2>
+        <p>Click Shortlist on any profile card to save them here for quick review.</p>
+    </section>
     {% else %}
     <section class="empty-results">
-        <span aria-hidden="true">♡</span>
+        <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </span>
         <h2>No profiles found</h2>
-        <p>Try clearing your filters or changing the search criteria.</p>
+        <p>Try clearing your filters or adjusting your search criteria.</p>
         <a class="clear-empty" href="{% url 'browse_profiles' %}">Clear filters</a>
     </section>
     {% endif %}

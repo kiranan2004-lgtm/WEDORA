@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Edit profile | PromiseLane{% endblock %}
+{% block title %}Edit profile | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'authen/update_profile.css' %}">
 {% endblock %}
@@ -9,12 +9,12 @@
 {% block content %}
 <section class="account-page form-page">
     <a class="form-back-link" href="{% url 'profile' %}">
-        <span aria-hidden="true">←</span> Back to profile
+        <span aria-hidden="true">&#8592;</span> Back to profile
     </a>
     <header class="account-heading">
-        <span class="eyebrow">Make it yours</span>
+        <span class="eyebrow">WEDORA &middot; Account settings</span>
         <h1>Edit your profile</h1>
-        <p>Update your details and profile photo.</p>
+        <p>Update your personal information and profile photograph.</p>
     </header>
     <div class="account-card">
         <form class="account-form" action="" method="POST" enctype="multipart/form-data">

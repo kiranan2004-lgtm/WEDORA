@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Report Profile | PromiseLane{% endblock %}
+{% block title %}Report Profile | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'connections/report_profile.css' %}">
 {% endblock %}
@@ -15,12 +15,18 @@
 
     <div class="report-layout">
         <aside class="report-intro">
-            <span class="report-icon" aria-hidden="true">!</span>
-            <span class="report-eyebrow">Safety and community</span>
+            <span class="report-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </span>
+            <span class="report-eyebrow">WEDORA &middot; Safety and community</span>
             <h1>Report a profile</h1>
             <p class="report-intro-copy">
-                Help us keep PromiseLane respectful. Tell us what concerns you about this profile
-                and our team will review your report.
+                Help us keep WEDORA respectful and trustworthy. Tell us what concerns you about this profile
+                and our moderation team will review your report.
             </p>
 
             <div class="report-member">
@@ -34,8 +40,8 @@
             </div>
 
             <div class="report-privacy">
-                <strong>Your report is private</strong>
-                <p>The member will not be told who submitted it.</p>
+                <strong>Your report is confidential</strong>
+                <p>The member will never be told who submitted it.</p>
             </div>
         </aside>
 
@@ -50,12 +56,12 @@
                 {% csrf_token %}
                 {{ form.non_field_errors }}
 
-                <div class="report-field">
+                <div class="report-field{% if form.reason.errors %} has-errors{% endif %}">
                     {{ form.reason.label_tag }}
                     {{ form.reason }}
                     {{ form.reason.errors }}
                 </div>
-                <div class="report-field">
+                <div class="report-field{% if form.description.errors %} has-errors{% endif %}">
                     {{ form.description.label_tag }}
                     {{ form.description }}
                     {{ form.description.errors }}

@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block title %}Create your account | PromiseLane{% endblock %}
+{% block title %}Create your account | WEDORA{% endblock %}
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'authen/register.css' %}">
 {% endblock %}
@@ -9,22 +9,26 @@
 {% block content %}
 <div class="auth-page">
     <section class="auth-intro" aria-labelledby="register-title">
-        <span class="eyebrow">A thoughtful way to meet</span>
-        <h1 id="register-title">Make room for <em>something real.</em></h1>
-        <p>Start with the basics. Your next meaningful connection could be closer than you think.</p>
+        <span class="eyebrow">WEDORA &middot; Begin your journey</span>
+        <h1 id="register-title">Make room for <em>something forever.</em></h1>
+        <p>Join WEDORA in moments. Build a thoughtful profile and meet someone who shares your values and vision.</p>
         <div class="auth-note">
-            <span class="auth-note-mark" aria-hidden="true">♡</span>
-            <span>Built for genuine connections and shared futures.</span>
+            <span class="auth-note-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+            </span>
+            <span>Privacy-first matchmaking with genuine profiles.</span>
         </div>
     </section>
 
     <section class="auth-card" aria-labelledby="register-form-title">
         <div class="auth-card-heading">
-            <span class="eyebrow">Your story starts here</span>
+            <span class="eyebrow">Where Two Hearts Find Their Forever.</span>
             <h2 id="register-form-title">Create your account</h2>
-            <p>It only takes a moment to get started.</p>
+            <p>Register free to create your WEDORA profile.</p>
         </div>
-        <form class="auth-form" action="" method="POST">
+        <form class="auth-form" action="" method="POST" aria-labelledby="register-form-title">
             {% csrf_token %}
             {{ form.non_field_errors }}
             {% for field in form %}
@@ -34,9 +38,9 @@
                 {{ field.errors }}
             </div>
             {% endfor %}
-            <button type="submit">Create account <span aria-hidden="true">→</span></button>
+            <button type="submit">Create account <span aria-hidden="true">&#8594;</span></button>
         </form>
-        <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+        <p class="auth-switch">Already have a WEDORA account? <a href="{% url 'login' %}">Sign in</a></p>
     </section>
 </div>
 {% endblock %}

@@ -101,7 +101,7 @@
     place-items: center;
     border: 3px solid #fff;
     border-radius: 50%;
-    background: linear-gradient(145deg, #f8e7e6, #eeeaf7);
+    background: linear-gradient(145deg, #FCEAEA, #F7D4D7);
     box-shadow: 0 6px 16px rgba(61, 58, 103, 0.12);
     color: var(--indigo);
     font-family: var(--font-serif);
@@ -176,7 +176,7 @@
     place-items: center;
     margin-bottom: 0.9rem;
     border-radius: 50%;
-    background: linear-gradient(145deg, #fff, #eeeaf7);
+    background: linear-gradient(145deg, #FFFFFF, #FCEAEA);
     box-shadow: 0 8px 20px rgba(61, 58, 103, 0.1);
     color: var(--indigo);
     font-size: 1.7rem;
